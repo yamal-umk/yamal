@@ -460,7 +460,7 @@ $('#duaSend').addEventListener('click',e=>{if(needSign())return;const d={...(me.
   if(ownMode){const t=$('#own').value.trim();if(t.length<3)return toast('اكتبي دعاءك أولاً');d.own=(+d.own||0)+1;patch.dua=t.slice(0,240)}else{if(selDua==null){toast('المسي الدعاء اللي تبينه أولاً');const c=$$('#duaRail .dcard')[duaC.idx];c&&c.animate&&c.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:500});return}const i=selDua;d[i]=(+d[i]||0)+1}
   patch.d=d;save(patch);markDua();if(ownMode){$('#own').value=''}rise(14,e.currentTarget);const n=S.now();[587.3,740,880,1174.7].forEach((f,i)=>S.bell(n+i*.2,f,.06));toast('تقبّل الله دعاءك')});
 function rise(n,from){const r=$('#app').getBoundingClientRect(),b=from.getBoundingClientRect();for(let i=0;i<n;i++){const s=document.createElement('span');s.className='risefx';s.textContent='✦';s.style.left=(b.left-r.left+Math.random()*b.width)+'px';s.style.top=(b.top-r.top)+'px';s.style.animationDelay=(Math.random()*.5)+'s';$('#app').appendChild(s);setTimeout(()=>s.remove(),2500)}}
-$('#valRail').innerHTML=VALS.map(([f,t])=>`<div class="slide"><div class="vimg"><img src="a/${f}.jpg" alt="${t}" loading="lazy"></div></div>`).join('');
+$('#valRail').innerHTML=VALS.map(([f,t])=>`<div class="slide"><div class="vimg"><img src="${f}.jpg" alt="${t}" loading="lazy"></div></div>`).join('');
 carousel($('#valRail'),$('#valDots'),i=>{$('#valT').textContent=VALS[i][1];$('#valS').textContent=VALS[i][2]});
 
 /* ---------- 03 heroes ---------- */
